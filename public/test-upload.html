@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Test Upload File</title>
+  </head>
+  <body>
+    <h2>Upload 1 ảnh hoặc PDF (không cần đăng nhập)</h2>
+    <form action="/files/uploads" method="POST" enctype="multipart/form-data">
+      <input
+        type="file"
+        name="image"
+        accept="image/*,application/pdf"
+        required
+      />
+      <button type="submit">Upload 1 file</button>
+    </form>
+
+    <h2>Upload nhiều ảnh hoặc PDF (không cần đăng nhập)</h2>
+    <form
+      action="/files/uploads"
+      method="POST"
+      enctype="multipart/form-data"
+      id="multiUploadForm"
+    >
+      <input
+        type="file"
+        name="image"
+        accept="image/*,application/pdf"
+        multiple
+        required
+      />
+      <button type="submit">Upload nhiều file</button>
+    </form>
+
+    <script>
+      // Gửi từng file một cho upload nhiều file
+      document
+        .getElementById("multiUploadForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const files = e.target.image.files;
+          for (let i = 0; i < files.length; i++) {
+            const formData = new FormData();
+            formData.append("image", files[i]);
+            fetch("/files/uploads", {
+              method: "POST",
+              body: formData,
+            })
+              .then((res) => res.json())
+              .then((data) => {
+                console.log("Kết quả:", data);
+              });
+          }
+          alert("Đã gửi các file! Xem kết quả ở console.");
+        });
+    </script>
+  </body>
+</html>
