@@ -6,7 +6,7 @@
   </head>
   <body>
     <h2>Upload 1 ảnh hoặc PDF (không cần đăng nhập)</h2>
-    <form action="/files/uploads" method="POST" enctype="multipart/form-data">
+    <form id="singleUploadForm">
       <input
         type="file"
         name="image"
@@ -15,6 +15,26 @@
       />
       <button type="submit">Upload 1 file</button>
     </form>
+    <script>
+      // Gửi 1 file qua fetch cho form upload 1 file
+      document
+        .getElementById("singleUploadForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const file = e.target.image.files[0];
+          const formData = new FormData();
+          formData.append("image", file);
+          fetch("/files/uploads", {
+            method: "POST",
+            body: formData,
+          })
+            .then((res) => res.json())
+            .then((data) => {
+              console.log("Kết quả:", data);
+              alert("Kết quả: " + JSON.stringify(data));
+            });
+        });
+    </script>
 
     <h2>Upload nhiều ảnh hoặc PDF (không cần đăng nhập)</h2>
     <form
